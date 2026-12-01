@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">StockMate</string>
+    <string-array name="business_types">
+        <item>Pilih jenis usaha</item>
+        <item>Toko Kelontong</item>
+        <item>Warung Makan</item>
+        <item>Toko Online</item>
+        <item>Lainnya</item>
+    </string-array>
 </resources>
