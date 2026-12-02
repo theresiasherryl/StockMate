@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="business_types">
+        <item>Food &amp; Beverage</item>
+        <item>Grocery</item>
+        <item>Fashion</item>
+        <item>Others</item>
+    </string-array>
+
+    <string-array name="categories">
+        <item>Food</item>
+        <item>Beverage</item>
+        <item>Household</item>
+        <item>Others</item>
+    </string-array>
+
+    <string-array name="units">
+        <item>pcs</item>
+        <item>kg</item>
+        <item>liter</item>
+        <item>pack</item>
+        <item>box</item>
+    </string-array>
+
+    <string-array name="history_filters">
+        <item>All</item>
+        <item>Stock in</item>
+        <item>Stock out</item>
+    </string-array>
+</resources>

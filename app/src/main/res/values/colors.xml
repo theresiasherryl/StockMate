@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary">#0F766E</color>
+    <color name="secondary">#F59E0B</color>
+    <color name="background">#F8FAFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="error_red">#DC2626</color>
+    <color name="success_green">#16A34A</color>
+    <color name="stock_ok">#16A34A</color>
+    <color name="stock_low">#F59E0B</color>
+    <color name="stock_out">#DC2626</color>
 </resources>
