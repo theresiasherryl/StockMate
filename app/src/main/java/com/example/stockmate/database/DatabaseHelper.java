@@ -7,18 +7,20 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Base64;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Objects;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "stockmate.db";
     public static final int DB_VERSION = 1;
 
-    // ===== Tabel users =====
+    // ===== Users table =====
     public static final String T_USERS = "users";
     public static final String U_ID = "id";
     public static final String U_NAME = "name";
@@ -27,7 +29,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String U_BUSINESS = "business_type";
     public static final String U_CREATED = "created_at";
 
-    // ===== Tabel products =====
+    // ===== Products table =====
     public static final String T_PRODUCTS = "products";
     public static final String P_ID = "id";
     public static final String P_NAME = "name";
@@ -37,11 +39,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String P_MIN_STOCK = "min_stock";
     public static final String P_UNIT = "unit";
 
-    // ===== Tabel transactions =====
+    // ===== Transactions table =====
     public static final String T_TRANS = "transactions";
     public static final String T_ID = "id";
     public static final String T_PRODUCT_ID = "product_id";
-    public static final String T_TYPE = "type";          // "IN" atau "OUT"
+    public static final String T_TYPE = "type";          // "IN" or "OUT"
     public static final String T_QTY = "quantity";
     public static final String T_DATE = "transaction_date";
     public static final String T_NOTE = "note";
@@ -53,7 +55,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
-        db.setForeignKeyConstraintsEnabled(true); // wajib agar FOREIGN KEY aktif
+        db.setForeignKeyConstraintsEnabled(true); // required to enable FOREIGN KEY constraints
     }
 
     @Override
@@ -104,7 +106,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(U_PASSWORD, hashPassword(password));
         cv.put(U_BUSINESS, businessType);
         cv.put(U_CREATED, now());
-        return getWritableDatabase().insert(T_USERS, null, cv) != -1; // -1 jika email sudah ada
+        return getWritableDatabase().insert(T_USERS, null, cv) != -1; // -1 if email already exists
     }
 
     public boolean isEmailExists(String email) {
@@ -120,8 +122,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         Cursor c = getReadableDatabase().rawQuery(
                 "SELECT " + U_PASSWORD + " FROM " + T_USERS + " WHERE " + U_EMAIL + "=?",
                 new String[]{email.trim().toLowerCase()});
-        boolean ok = false;
-        if (c.moveToFirst()) ok = verifyPassword(password, c.getString(0));
+        boolean ok = c.moveToFirst() && verifyPassword(password, c.getString(0));
         c.close();
         return ok;
     }
@@ -158,13 +159,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(id)});
     }
 
-    // Untuk Orang 4: search + filter kategori. category "Semua" / null = tanpa filter
+    // Search + category filter. category "All" / null = no filter
     public Cursor searchProducts(String keyword, String category) {
         StringBuilder sql = new StringBuilder(
                 "SELECT * FROM " + T_PRODUCTS + " WHERE " + P_NAME + " LIKE ?");
         java.util.List<String> args = new java.util.ArrayList<>();
-        args.add("%" + (keyword == null ? "" : keyword.trim()) + "%"); // LIKE sudah case-insensitive utk ASCII
-        if (category != null && !category.equals("Semua")) {
+        args.add("%" + (keyword == null ? "" : keyword.trim()) + "%"); // LIKE is already case-insensitive for ASCII
+        if (category != null && !"All".equals(category) && !"Semua".equals(category)) {
             sql.append(" AND ").append(P_CATEGORY).append("=?");
             args.add(category);
         }
@@ -190,9 +191,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     // =====================================================
-    //  TRANSACTIONS (stok masuk/keluar) - atomik
+    //  TRANSACTIONS (stock in/out) - atomic
     // =====================================================
-    // return: 1 = sukses, 0 = qty tidak valid, -1 = stok tidak cukup, -2 = produk tidak ada
+    // return: 1 = success, 0 = invalid qty, -1 = insufficient stock, -2 = product not found
     public int addTransaction(int productId, String type, int qty, String note) {
         if (qty <= 0) return 0;
         SQLiteDatabase db = getWritableDatabase();
@@ -204,7 +205,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             int stock = c.getInt(0);
             c.close();
 
-            int newStock = type.equals("IN") ? stock + qty : stock - qty;
+            int newStock = "IN".equals(type) ? stock + qty : stock - qty;
             if (newStock < 0) return -1;
 
             ContentValues p = new ContentValues();
@@ -226,7 +227,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    // Untuk Orang 4: riwayat terbaru di atas, sudah join nama barang
+    // Latest history first, joined with product name
     public Cursor getHistory() {
         return getReadableDatabase().rawQuery(
                 "SELECT t." + T_ID + ", p." + P_NAME + " AS product_name, t." + T_TYPE
@@ -254,13 +255,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         try {
             String[] parts = stored.split(":");
             byte[] salt = Base64.decode(parts[0], Base64.NO_WRAP);
-            return sha256(salt, password).equals(parts[1]);
+            return Objects.equals(sha256(salt, password), parts[1]);
         } catch (Exception e) { return false; }
     }
 
     private String sha256(byte[] salt, String password) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         md.update(salt);
-        return Base64.encodeToString(md.digest(password.getBytes("UTF-8")), Base64.NO_WRAP);
+        return Base64.encodeToString(md.digest(password.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
     }
 }
