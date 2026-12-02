@@ -18,8 +18,6 @@ import com.google.android.material.textfield.TextInputEditText;
 public class LoginActivity extends AppCompatActivity {
 
     private TextInputEditText etEmail, etPassword;
-    private Button btnLogin;
-    private TextView tvGoRegister;
     private DatabaseHelper db;
 
     @Override
@@ -30,8 +28,8 @@ public class LoginActivity extends AppCompatActivity {
         db = new DatabaseHelper(this);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
-        btnLogin = findViewById(R.id.btnLogin);
-        tvGoRegister = findViewById(R.id.tvGoRegister);
+        Button btnLogin = findViewById(R.id.btnLogin);
+        TextView tvGoRegister = findViewById(R.id.tvGoToRegister);
 
         String prefill = getIntent().getStringExtra("email");
         if (prefill != null) etEmail.setText(prefill);
@@ -42,19 +40,19 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void doLogin() {
-        String email = etEmail.getText().toString().trim();
-        String pass = etPassword.getText().toString();
+        String email = etEmail.getText() != null ? etEmail.getText().toString().trim() : "";
+        String pass = etPassword.getText() != null ? etPassword.getText().toString() : "";
 
-        if (email.isEmpty()) { etEmail.setError("Email wajib diisi"); etEmail.requestFocus(); return; }
-        if (pass.isEmpty()) { etPassword.setError("Password wajib diisi"); etPassword.requestFocus(); return; }
+        if (email.isEmpty()) { etEmail.setError("Email is required"); etEmail.requestFocus(); return; }
+        if (pass.isEmpty()) { etPassword.setError("Password is required"); etPassword.requestFocus(); return; }
 
         if (!db.checkLogin(email, pass)) {
-            // Pesan sengaja tidak menyebut mana yang salah (email atau password)
-            Toast.makeText(this, "Email atau password salah", Toast.LENGTH_SHORT).show();
+            // Intentionally do not specify whether the email or password is wrong
+            Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Simpan sesi sederhana untuk dipakai Dashboard/Profil
+        // Save simple session data for Dashboard/Profile
         Cursor c = db.getUserByEmail(email);
         if (c.moveToFirst()) {
             SharedPreferences.Editor ed = getSharedPreferences("stockmate_prefs", MODE_PRIVATE).edit();
@@ -66,6 +64,6 @@ public class LoginActivity extends AppCompatActivity {
 
         Intent i = new Intent(this, DashboardActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(i); // tombol Back dari Dashboard tidak kembali ke Login
+        startActivity(i); // Prevent Back button from Dashboard returning to Login
     }
 }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="business_types">
+        <item>Select business type</item>
         <item>Food &amp; Beverage</item>
         <item>Grocery</item>
         <item>Fashion</item>

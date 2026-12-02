@@ -1,10 +1,16 @@
 <resources>
     <string name="app_name">StockMate</string>
-    <string-array name="business_types">
-        <item>Pilih jenis usaha</item>
-        <item>Toko Kelontong</item>
-        <item>Warung Makan</item>
-        <item>Toko Online</item>
-        <item>Lainnya</item>
-    </string-array>
+    <string name="stock_format">Stock: %1$d %2$s</string>
+    <string name="current_stock_format">Current stock: %1$d %2$s</string>
+    <string name="status_in_stock">In stock</string>
+    <string name="status_low_stock">Low stock</string>
+    <string name="status_out_of_stock">Out of stock</string>
+    <string name="no_products_yet">No products yet. Add a product first.</string>
+    <string name="history_type_in">IN</string>
+    <string name="history_type_out">OUT</string>
+    <string name="history_qty_in">+%1$d</string>
+    <string name="history_qty_out">-%1$d</string>
+    <string name="history_empty">No stock movements yet.</string>
+    <string name="history_empty_filtered">No stock movements match this filter.</string>
+    <string name="count_format">%1$d</string>
 </resources>
