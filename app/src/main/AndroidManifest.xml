@@ -51,5 +51,10 @@
             android:name=".transaction.StockActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".transaction.HistoryActivity"
+            android:exported="false" />
+
     </application>
 </manifest>
