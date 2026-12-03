@@ -3,14 +3,22 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="primary">#0F766E</color>
+    <color name="primary_dark">#0B5A54</color>
+    <color name="primary_light">#14B8A6</color>
     <color name="secondary">#F59E0B</color>
-    <color name="background">#F8FAFC</color>
+    <color name="background">#F3F7F6</color>
     <color name="surface">#FFFFFF</color>
     <color name="text_primary">#0F172A</color>
     <color name="text_secondary">#64748B</color>
+    <color name="divider">#E2E8F0</color>
     <color name="error_red">#DC2626</color>
     <color name="success_green">#16A34A</color>
     <color name="stock_ok">#16A34A</color>
     <color name="stock_low">#F59E0B</color>
     <color name="stock_out">#DC2626</color>
+
+    <color name="tint_primary">#E6F4F1</color>
+    <color name="tint_amber">#FEF3C7</color>
+    <color name="tint_red">#FEE2E2</color>
+    <color name="tint_green">#DCFCE7</color>
 </resources>
